@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Customer Cluster Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Customer Cluster Predictor</h1>
+    <p>Enter customer features below and click <strong>Predict</strong>.</p>
+
+    <form id="predict-form">
+      <div class="grid">
+        {% for f in features %}
+        <label>
+          <span class="label-text">{{ f }}</span>
+          <input name="{{ f }}" type="number" step="any" required />
+        </label>
+        {% endfor %}
+      </div>
+
+      <div class="actions">
+        <button type="submit">Predict</button>
+        <button type="button" id="clear-btn">Clear</button>
+      </div>
+    </form>
+
+    <div id="result" class="result hidden"></div>
+
+    <div class="notes">
+      <strong>Notes:</strong>
+      <ul>
+        <li>Make sure the features are in realistic ranges (e.g., Age in years, Income in currency units).</li>
+        <li>The cluster names are high-level personas and may be customized for your business.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
